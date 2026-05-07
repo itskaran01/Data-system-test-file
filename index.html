@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f433f">
+  <title>SignalLock Mobile Prototype</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-left"></div>
+  <div class="ambient ambient-right"></div>
+
+  <main class="prototype-shell">
+    <section class="product-copy">
+      <p class="eyebrow">Modern Mobile Prototype</p>
+      <h1>SignalLock protects runtime by mobile data, timed access, and secure reactivation.</h1>
+      <p class="lede">
+        This prototype is designed as a mobile-first product experience. It simulates a guarded app that only works on cellular data,
+        stops after one hour of active use, and requires a signed activation key to unlock again.
+      </p>
+      <div class="feature-list">
+        <div class="feature-pill">Mobile-first UI</div>
+        <div class="feature-pill">Session countdown</div>
+        <div class="feature-pill">Signed key recovery</div>
+        <div class="feature-pill">JSON-configured rules</div>
+      </div>
+    </section>
+
+    <section class="phone-stage" aria-label="Mobile app preview">
+      <div class="phone-frame">
+        <div class="phone-camera"></div>
+        <div class="phone-screen">
+          <header class="app-topbar">
+            <div>
+              <p class="app-mini-label">Protected Runtime</p>
+              <p class="app-title">SignalLock</p>
+            </div>
+            <button id="settingsToggle" class="icon-button" aria-label="Open settings">+</button>
+          </header>
+
+          <section id="appRoot" class="screen-content" aria-live="polite"></section>
+
+          <nav class="bottom-nav">
+            <button class="nav-item nav-item-active" type="button">Home</button>
+            <button class="nav-item" type="button">Security</button>
+            <button class="nav-item" type="button">Access</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="settingsSheet" class="sheet hidden" aria-hidden="true">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <p class="sheet-label">Runtime Controls</p>
+          <h2>Network and recovery</h2>
+        </div>
+        <button id="closeSettings" class="icon-button icon-button-dark" aria-label="Close settings">×</button>
+      </div>
+
+      <label class="toggle-card">
+        <div>
+          <span class="toggle-title">Simulate mobile data</span>
+          <p class="toggle-copy">The prototype only runs when this is enabled.</p>
+        </div>
+        <span class="toggle-ui">
+          <input id="mobileToggle" type="checkbox">
+          <span class="toggle-slider"></span>
+        </span>
+      </label>
+
+      <div class="sheet-block">
+        <p class="sheet-label">Activation Key</p>
+        <textarea id="activationKey" rows="5" placeholder="Paste signed activation key"></textarea>
+        <div class="sheet-actions">
+          <button id="activateBtn" class="primary-button" type="button">Reactivate</button>
+          <button id="clearBtn" class="ghost-button" type="button">Clear</button>
+        </div>
+      </div>
+
+      <p id="message" class="sheet-message"></p>
+    </div>
+  </aside>
+
+  <template id="onboardingTemplate">
+    <section class="screen screen-onboarding">
+      <div class="hero-card">
+        <p class="hero-kicker">Access policy</p>
+        <h2 class="hero-title"></h2>
+        <p class="hero-copy"></p>
+      </div>
+
+      <div class="stack-cards" id="onboardingSteps"></div>
+
+      <button id="beginSetupBtn" class="primary-button primary-button-large" type="button">Set up protected access</button>
+    </section>
+  </template>
+
+  <template id="dashboardTemplate">
+    <section class="screen screen-dashboard">
+      <div class="status-banner" id="statusBanner"></div>
+
+      <div class="timer-panel">
+        <div id="timerRing" class="timer-ring">
+          <div class="timer-ring-core">
+            <span class="timer-label">Remaining</span>
+            <strong id="remainingPrimary"></strong>
+          </div>
+        </div>
+        <div class="timer-info">
+          <h2>Protected usage session</h2>
+          <p id="statusCopy"></p>
+          <div class="metric-grid">
+            <div class="metric-card">
+              <span class="metric-label">Used</span>
+              <strong id="usedMetric"></strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Mode</span>
+              <strong id="networkMetric"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-copy">
+          <p class="sheet-label">Session Control</p>
+          <h3>Start guarded runtime</h3>
+          <p>Only visible and active screen time counts toward the one-hour limit.</p>
+        </div>
+        <div class="action-row">
+          <button id="startBtn" class="primary-button" type="button">Start session</button>
+          <button id="stopBtn" class="ghost-button" type="button">Pause</button>
+        </div>
+      </div>
+
+      <div class="security-card">
+        <p class="sheet-label">Security Behavior</p>
+        <ul class="security-list">
+          <li>Blocks use unless cellular mode is enabled</li>
+          <li>Locks the build after 60 minutes total active use</li>
+          <li>Requires a signed activation key after lockout</li>
+        </ul>
+      </div>
+    </section>
+  </template>
+
+  <template id="lockedTemplate">
+    <section class="screen screen-locked">
+      <div class="lock-panel">
+        <div class="lock-badge">Locked</div>
+        <h2>Session limit reached</h2>
+        <p>The build has disabled itself after one hour of active use. Open runtime controls and enter a fresh activation key to unlock it.</p>
+        <div class="lock-metrics">
+          <div>
+            <span class="metric-label">Usage recorded</span>
+            <strong id="lockedUsage"></strong>
+          </div>
+          <div>
+            <span class="metric-label">Last key</span>
+            <strong id="lastKeyId"></strong>
+          </div>
+        </div>
+        <button id="unlockCtaBtn" class="primary-button primary-button-large" type="button">Open activation</button>
+      </div>
+    </section>
+  </template>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

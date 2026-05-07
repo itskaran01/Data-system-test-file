@@ -1,0 +1,17 @@
+{
+  "appName": "SignalLock",
+  "appVersion": "2.0.0",
+  "usageLimitSeconds": 3600,
+  "activationSecret": "replace-this-for-production",
+  "stateStorageKey": "signal-lock-mobile-state",
+  "onboarding": {
+    "title": "Mobile-only access for controlled sessions",
+    "copy": "SignalLock is designed for sensitive workflows where access should only happen on mobile data and only for a limited, trackable time window.",
+    "steps": [
+      "Enable mobile data mode to satisfy the network guard.",
+      "Start a monitored session when the user is ready.",
+      "After one hour of active use, the build locks itself.",
+      "Paste a signed activation key to reactivate the app."
+    ]
+  }
+}
