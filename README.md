@@ -24,7 +24,7 @@ Because `app.js` loads `config.json`, serve this folder with a local static serv
 This workspace includes a tiny server:
 
 ```powershell
-C:\Users\karan\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe serve.js
+C:\Users\karan\primary-runtime\dependencies\node\bin\node.exe serve.js
 ```
 
 Then open:
@@ -34,13 +34,13 @@ Then open:
 ## Generate a JavaScript activation key
 
 ```powershell
-C:\Users\karan\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe generate-key.js
+C:\Users\karan\primary-runtime\dependencies\node\bin\node.exe generate-key.js
 ```
 
 Custom expiry:
 
 ```powershell
-C:\Users\karan\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe generate-key.js --hours 12
+C:\Users\karan\primary-runtime\dependencies\node\bin\node.exe generate-key.js --hours 12
 ```
 
 ## Python prototype
@@ -53,7 +53,7 @@ The older Python prototype is still available:
 Run it with:
 
 ```powershell
-C:\Users\karan\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe app.py
+C:\Users\karan\primary-runtime\dependencies\python\python.exe app.py
 ```
 
 ## Important note
